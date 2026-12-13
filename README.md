@@ -451,6 +451,15 @@ Extra arguments after `--` are optional and passed through to `dotnet tool resto
 
 ## org
 
+The `list` and `get` commands for packages and versions under `org` and `user`
+use plain-text tables by default. Use `--format markdown` (or `--format md`) for
+Markdown tables, or `--format json` for JSON. `--jq` and `--template` require
+`--format json`.
+
+```sh
+gh pkg-kit org list --owner my-org --type container --format markdown
+```
+
 ### org delete
 
 ```sh
@@ -474,7 +483,7 @@ Gets a specific package in an organization.
 
 | Flag | Short | Description | Required | Default |
 | ---- | ----- | ----------- | -------- | ------- |
-| `--format` | | Output format: {json} | No | |
+| `--format` | | Output format: `json`, `markdown`, or `md` | No | Plain-text table |
 | `--jq` | `-q` | Filter JSON output using a jq expression | No | |
 | `--owner` | `-o` | Owner name | No | Current repository owner |
 | `--template` | `-t` | Format JSON output using a Go template | No | |
@@ -491,7 +500,7 @@ If `--type` is not specified, lists packages for all package types.
 
 | Flag | Short | Description | Required | Default |
 | ---- | ----- | ----------- | -------- | ------- |
-| `--format` | | Output format: {json} | No | |
+| `--format` | | Output format: `json`, `markdown`, or `md` | No | Plain-text table |
 | `--jq` | `-q` | Filter JSON output using a jq expression | No | |
 | `--owner` | `-o` | Owner name | No | Current repository owner |
 | `--template` | `-t` | Format JSON output using a Go template | No | |
@@ -535,7 +544,7 @@ Gets a specific package version in an organization.
 
 | Flag | Short | Description | Required | Default |
 | ---- | ----- | ----------- | -------- | ------- |
-| `--format` | | Output format: {json} | No | |
+| `--format` | | Output format: `json`, `markdown`, or `md` | No | Plain-text table |
 | `--jq` | `-q` | Filter JSON output using a jq expression | No | |
 | `--owner` | `-o` | Owner name | No | Current repository owner |
 | `--template` | `-t` | Format JSON output using a Go template | No | |
@@ -551,7 +560,7 @@ Lists package versions for a package owned by an organization.
 
 | Flag | Short | Description | Required | Default |
 | ---- | ----- | ----------- | -------- | ------- |
-| `--format` | | Output format: {json} | No | |
+| `--format` | | Output format: `json`, `markdown`, or `md` | No | Plain-text table |
 | `--jq` | `-q` | Filter JSON output using a jq expression | No | |
 | `--owner` | `-o` | Owner name | No | Current repository owner |
 | `--state` | `-s` | Package state (active, deleted). Default: active | No | |
@@ -597,7 +606,7 @@ Gets a specific package metadata for a package owned by a user.
 
 | Flag | Short | Description | Required | Default |
 | ---- | ----- | ----------- | -------- | ------- |
-| `--format` | | Output format: {json} | No | |
+| `--format` | | Output format: `json`, `markdown`, or `md` | No | Plain-text table |
 | `--jq` | `-q` | Filter JSON output using a jq expression | No | |
 | `--owner` | `-o` | Owner name | No | Authenticated user |
 | `--template` | `-t` | Format JSON output using a Go template | No | |
@@ -614,7 +623,7 @@ If `--type` is not specified, lists packages for all package types.
 
 | Flag | Short | Description | Required | Default |
 | ---- | ----- | ----------- | -------- | ------- |
-| `--format` | | Output format: {json} | No | |
+| `--format` | | Output format: `json`, `markdown`, or `md` | No | Plain-text table |
 | `--jq` | `-q` | Filter JSON output using a jq expression | No | |
 | `--owner` | `-o` | Owner name | No | Authenticated user |
 | `--template` | `-t` | Format JSON output using a Go template | No | |
@@ -658,7 +667,7 @@ Gets a specific package version for a package owned by a user.
 
 | Flag | Short | Description | Required | Default |
 | ---- | ----- | ----------- | -------- | ------- |
-| `--format` | | Output format: {json} | No | |
+| `--format` | | Output format: `json`, `markdown`, or `md` | No | Plain-text table |
 | `--jq` | `-q` | Filter JSON output using a jq expression | No | |
 | `--owner` | `-o` | Owner name | No | Authenticated user |
 | `--template` | `-t` | Format JSON output using a Go template | No | |
@@ -674,7 +683,7 @@ Lists package versions for a package owned by a user.
 
 | Flag | Short | Description | Required | Default |
 | ---- | ----- | ----------- | -------- | ------- |
-| `--format` | | Output format: {json} | No | |
+| `--format` | | Output format: `json`, `markdown`, or `md` | No | Plain-text table |
 | `--jq` | `-q` | Filter JSON output using a jq expression | No | |
 | `--owner` | `-o` | Owner name | No | Authenticated user |
 | `--state` | `-s` | Package state (active, deleted). Default: active | No | |

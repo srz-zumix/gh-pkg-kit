@@ -92,7 +92,7 @@ The repository name in --dst is optional; if omitted, it is inferred from the so
 					"package", srcPackage,
 					"versions", len(versions),
 				)
-				r := render.NewRenderer(nil)
+				r := render.NewRenderer(render.RendererOptions{})
 				return r.RenderPackageVersions(versions, nil)
 			}
 
