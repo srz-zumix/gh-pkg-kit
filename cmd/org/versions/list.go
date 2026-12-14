@@ -1,8 +1,11 @@
 package versions
 
 import (
+	"fmt"
+
 	"github.com/cli/cli/v2/pkg/cmdutil"
 	"github.com/spf13/cobra"
+	"github.com/srz-zumix/go-gh-extension/pkg/cmdflags"
 	"github.com/srz-zumix/go-gh-extension/pkg/gh"
 	"github.com/srz-zumix/go-gh-extension/pkg/parser"
 	"github.com/srz-zumix/go-gh-extension/pkg/render"
@@ -14,7 +17,7 @@ func NewListCmd() *cobra.Command {
 		owner       string
 		packageType string
 		state       string
-		exporter    cmdutil.Exporter
+		output      render.RendererOptions
 	)
 
 	cmd := &cobra.Command{
@@ -37,8 +40,10 @@ func NewListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			r := render.NewRenderer(exporter)
-			r.RenderPackageVersions(versions, nil)
+			r := render.NewRenderer(output)
+			if err := r.RenderPackageVersions(versions, nil); err != nil {
+				return fmt.Errorf("render package versions: %w", err)
+			}
 			return nil
 		},
 	}
@@ -47,6 +52,6 @@ func NewListCmd() *cobra.Command {
 	cmdutil.StringEnumFlag(cmd, &packageType, "type", "T", "", gh.PackageTypes, "Package type")
 	_ = cmd.MarkFlagRequired("type")
 	cmdutil.StringEnumFlag(cmd, &state, "state", "s", "", []string{"active", "deleted"}, "Package state")
-	cmdutil.AddFormatFlags(cmd, &exporter)
+	cmdflags.AddRendererFormatFlags(cmd, &output)
 	return cmd
 }

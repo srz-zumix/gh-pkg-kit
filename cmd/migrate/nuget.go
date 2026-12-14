@@ -86,7 +86,7 @@ The source and destination owner types (organization or user) are detected autom
 					"package", srcPackage,
 					"versions", len(versions),
 				)
-				r := render.NewRenderer(nil)
+				r := render.NewRenderer(render.RendererOptions{})
 				r.RenderPackageVersions(versions, nil)
 				return nil
 			}

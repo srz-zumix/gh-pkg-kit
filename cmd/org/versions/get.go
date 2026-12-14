@@ -6,6 +6,7 @@ import (
 
 	"github.com/cli/cli/v2/pkg/cmdutil"
 	"github.com/spf13/cobra"
+	"github.com/srz-zumix/go-gh-extension/pkg/cmdflags"
 	"github.com/srz-zumix/go-gh-extension/pkg/gh"
 	"github.com/srz-zumix/go-gh-extension/pkg/parser"
 	"github.com/srz-zumix/go-gh-extension/pkg/render"
@@ -16,7 +17,7 @@ func NewGetCmd() *cobra.Command {
 	var (
 		owner       string
 		packageType string
-		exporter    cmdutil.Exporter
+		output      render.RendererOptions
 	)
 
 	cmd := &cobra.Command{
@@ -43,8 +44,10 @@ func NewGetCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			r := render.NewRenderer(exporter)
-			r.RenderPackageVersion(version)
+			r := render.NewRenderer(output)
+			if err := r.RenderPackageVersion(version); err != nil {
+				return fmt.Errorf("render package version: %w", err)
+			}
 			return nil
 		},
 	}
@@ -52,6 +55,6 @@ func NewGetCmd() *cobra.Command {
 	f.StringVarP(&owner, "owner", "o", "", "Owner ([HOST/]OWNER, defaults to current repository owner)")
 	cmdutil.StringEnumFlag(cmd, &packageType, "type", "T", "", gh.PackageTypes, "Package type")
 	_ = cmd.MarkFlagRequired("type")
-	cmdutil.AddFormatFlags(cmd, &exporter)
+	cmdflags.AddRendererFormatFlags(cmd, &output)
 	return cmd
 }

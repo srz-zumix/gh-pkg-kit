@@ -3,6 +3,7 @@ package org
 import (
 	"github.com/cli/cli/v2/pkg/cmdutil"
 	"github.com/spf13/cobra"
+	"github.com/srz-zumix/go-gh-extension/pkg/cmdflags"
 	"github.com/srz-zumix/go-gh-extension/pkg/gh"
 	"github.com/srz-zumix/go-gh-extension/pkg/parser"
 	"github.com/srz-zumix/go-gh-extension/pkg/render"
@@ -15,7 +16,7 @@ func NewListCmd() *cobra.Command {
 		packageType string
 		visibility  string
 		fields      []string
-		exporter    cmdutil.Exporter
+		output      render.RendererOptions
 	)
 
 	cmd := &cobra.Command{
@@ -37,7 +38,7 @@ func NewListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			r := render.NewRenderer(exporter)
+			r := render.NewRenderer(output)
 			r.RenderPackages(packages, fields)
 			return nil
 		},
@@ -47,6 +48,6 @@ func NewListCmd() *cobra.Command {
 	cmdutil.StringEnumFlag(cmd, &packageType, "type", "T", "", gh.PackageTypes, "Package type")
 	cmdutil.StringEnumFlag(cmd, &visibility, "visibility", "V", "", gh.PackageVisibilityList, "Package visibility")
 	cmdutil.StringSliceEnumFlag(cmd, &fields, "field", "", nil, render.PackageFields, "Fields to display")
-	cmdutil.AddFormatFlags(cmd, &exporter)
+	cmdflags.AddRendererFormatFlags(cmd, &output)
 	return cmd
 }

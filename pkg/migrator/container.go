@@ -64,7 +64,7 @@ func MigrateContainer(ctx context.Context, srcClient *gh.GitHubClient, destClien
 		srcImage := srcBase
 		dstImage := dstBase
 		logger.Info("Dry run: migration plan", "src", srcImage, "dest", dstImage, "versions", len(versions))
-		r := render.NewRenderer(nil)
+		r := render.NewRenderer(render.RendererOptions{})
 		r.RenderPackageVersions(versions, nil)
 		return nil
 	}

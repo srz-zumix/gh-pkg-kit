@@ -622,7 +622,7 @@ gh pkg-kit org list --owner my-org --format json --jq '.[].name'
 
 | Flag | Short | Default | Description |
 | ---- | ----- | ------- | ----------- |
-| `--format` | | | Output format: {json} |
+| `--format` | | Plain-text table | Output format: `json`, `markdown`, or `md` |
 | `--jq` | `-q` | | Filter JSON output using a jq expression |
 | `--owner` | `-o` | Current repository owner | Owner name |
 | `--template` | `-t` | | Format JSON output using a Go template |
@@ -632,7 +632,7 @@ gh pkg-kit org list --owner my-org --format json --jq '.[].name'
 ### Get, delete, restore an organization package
 
 ```sh
-gh pkg-kit org get <package-name> --type <type> [--owner <owner>] [--format json] [--jq <expr>] [--template <tmpl>]
+gh pkg-kit org get <package-name> --type <type> [--owner <owner>] [--format <format>] [--jq <expr>] [--template <tmpl>]
 gh pkg-kit org delete <package-name> --type <type> [--owner <owner>]
 gh pkg-kit org restore <package-name> --type <type> [--owner <owner>]
 ```
@@ -649,8 +649,8 @@ gh pkg-kit org restore my-image --type container --owner my-org
 ### Organization package versions (gh pkg-kit org versions)
 
 ```sh
-gh pkg-kit org versions list <package-name> --type <type> [--owner <owner>] [--state <state>]
-gh pkg-kit org versions get <package-name> <version-id> --type <type> [--owner <owner>]
+gh pkg-kit org versions list <package-name> --type <type> [--owner <owner>] [--state <state>] [--format <format>] [--jq <expr>] [--template <tmpl>]
+gh pkg-kit org versions get <package-name> <version-id> --type <type> [--owner <owner>] [--format <format>] [--jq <expr>] [--template <tmpl>]
 gh pkg-kit org versions delete <package-name> <version-id> --type <type> [--owner <owner>]
 gh pkg-kit org versions restore <package-name> <version-id> --type <type> [--owner <owner>]
 ```
@@ -677,12 +677,12 @@ Manage packages owned by a user. `--owner` defaults to the authenticated user wh
 The command set mirrors `gh pkg-kit org`:
 
 ```sh
-gh pkg-kit user list [--type <type>] [--owner <owner>] [--visibility <visibility>] [--format json]
-gh pkg-kit user get <package-name> --type <type> [--owner <owner>]
+gh pkg-kit user list [--type <type>] [--owner <owner>] [--visibility <visibility>] [--format <format>] [--jq <expr>] [--template <tmpl>]
+gh pkg-kit user get <package-name> --type <type> [--owner <owner>] [--format <format>] [--jq <expr>] [--template <tmpl>]
 gh pkg-kit user delete <package-name> --type <type> [--owner <owner>]
 gh pkg-kit user restore <package-name> --type <type> [--owner <owner>]
-gh pkg-kit user versions list <package-name> --type <type> [--owner <owner>] [--state <state>]
-gh pkg-kit user versions get <package-name> <version-id> --type <type> [--owner <owner>]
+gh pkg-kit user versions list <package-name> --type <type> [--owner <owner>] [--state <state>] [--format <format>] [--jq <expr>] [--template <tmpl>]
+gh pkg-kit user versions get <package-name> <version-id> --type <type> [--owner <owner>] [--format <format>] [--jq <expr>] [--template <tmpl>]
 gh pkg-kit user versions delete <package-name> <version-id> --type <type> [--owner <owner>]
 gh pkg-kit user versions restore <package-name> <version-id> --type <type> [--owner <owner>]
 ```
@@ -739,9 +739,14 @@ gh pkg-kit org versions delete my-image 1234567 --type container --owner my-org
 
 ## Output Formatting
 
-`org`, `user`, and their `versions` subcommands support JSON output with optional `jq` filtering or Go templates:
+The `org` and `user` package and version `list` and `get` commands use plain-text
+tables by default. Use `--format markdown` or its alias `--format md` for Markdown
+tables. `--jq` and `--template` require `--format json`.
 
 ```sh
+# Markdown table
+gh pkg-kit org list --owner my-org --type container --format markdown
+
 # Raw JSON
 gh pkg-kit org list --owner my-org --format json
 
